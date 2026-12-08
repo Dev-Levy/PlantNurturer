@@ -4,5 +4,5 @@
 struct WateringLookupEntry
 {
     uint16_t waterMl;
-    uint16_t milliseconds;
+    uint32_t milliseconds;
 };

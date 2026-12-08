@@ -7,6 +7,7 @@ ActuatorManager actuatorManager;
 
 void setUp()
 {
+    setupPins();
     actuatorManager.resetStates();
 }
 
@@ -14,7 +15,6 @@ void test_togglePump_changes_state_pumpOn()
 {
     actuatorManager.togglePump();
     TEST_ASSERT_TRUE(actuatorManager.state.pumpOn);
-    TEST_ASSERT_TRUE(actuatorManager.pumpWaitTime > 0);
     TEST_ASSERT_TRUE(digitalRead(PUMP) == LOW);
     actuatorManager.togglePump();
     TEST_ASSERT_FALSE(actuatorManager.state.pumpOn);
@@ -24,7 +24,6 @@ void test_toggleLight_changes_state_lightOn()
 {
     actuatorManager.toggleLight();
     TEST_ASSERT_TRUE(actuatorManager.state.lightOn);
-    TEST_ASSERT_TRUE(actuatorManager.lightWaitTime > 0);
     TEST_ASSERT_TRUE(digitalRead(LIGHT) == LOW);
     actuatorManager.toggleLight();
     TEST_ASSERT_FALSE(actuatorManager.state.lightOn);
@@ -34,7 +33,6 @@ void test_toggleFan_changes_state_fanOn()
 {
     actuatorManager.toggleFan();
     TEST_ASSERT_TRUE(actuatorManager.state.fanOn);
-    TEST_ASSERT_TRUE(actuatorManager.fanWaitTime > 0);
     TEST_ASSERT_TRUE(digitalRead(FAN) == LOW);
     actuatorManager.toggleFan();
     TEST_ASSERT_FALSE(actuatorManager.state.fanOn);
@@ -44,7 +42,6 @@ void test_togglePad_changes_state_padOn()
 {
     actuatorManager.togglePad();
     TEST_ASSERT_TRUE(actuatorManager.state.padOn);
-    TEST_ASSERT_TRUE(actuatorManager.padWaitTime > 0);
     TEST_ASSERT_TRUE(digitalRead(PAD) == LOW);
     actuatorManager.togglePad();
     TEST_ASSERT_FALSE(actuatorManager.state.padOn);

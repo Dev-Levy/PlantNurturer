@@ -61,7 +61,7 @@ void NurturerLogic::turnOffAll()
 void NurturerLogic::controlPump(const PlantConfig &config)
 {
     unsigned long now = millis();
-    const uint8_t wateringMillis = plant.getWateringMs(config.waterMl);
+    const uint32_t wateringMillis = plant.getWateringMs(config.waterMl);
     const unsigned long wateringDurationMs = (unsigned long)wateringMillis;
 
     bool pumpOn = actuator.state.pumpOn;

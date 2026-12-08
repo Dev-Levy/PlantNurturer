@@ -16,6 +16,8 @@ bool TimeManager::begin()
     {
         rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));
     }
+    // growthStartTime = DateTime(2026, 4, 1, 12, 0, 0).unixtime();
+    // rtc.adjust(DateTime(2026, 6, 26, 23, 53, 0));
     isRTCInitialized = true;
     return true;
 }

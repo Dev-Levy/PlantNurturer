@@ -13,6 +13,7 @@ MenuSystem::MenuSystem(TimeManager &time, DisplayManager &display, SensorManager
 
 void MenuSystem::begin()
 {
+    // saveSettings();
     loadSettings();
 
     globalMenuPtr = this;
